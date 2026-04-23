@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Practice | Writing Master Hub</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="icon" type="image/png" href="images/Eng.png">
+
+</head>
+<body data-protected="true">
+  <header class="topbar">
+    <div class="container nav">
+      <a class="logo" href="index.html">Writing<span>Master</span></a>
+      <nav class="links">
+        <a href="index.html">Home</a>
+        <a href="courses.html">Courses</a>
+        <a href="practice.html" class="active">Practice</a>
+        <a href="speaking.html">Speaking</a>
+        <a href="ai-tutor.html">AI Tutor</a>
+        <a href="video-library.html">Videos</a>
+        <a href="language-lab.html">Language Lab</a>
+        <a href="tips.html">Tips</a>
+        <a href="resources.html">Resources</a>
+        <a href="contact.html">Contact</a>
+      </nav>
+      <div style="display: flex; align-items: center; gap: 15px;">
+        <button id="logoutBtn" class="btn secondary">Logout</button>
+        <div class="menu-toggle" id="mobileMenuBtn">
+          <span></span>
+          <span></span>
+          <span></span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="page-header">
+      <h1>Daily Practice Lab</h1>
+      <p>Train with focused tasks and interactive quizzes to master English.</p>
+    </section>
+
+    <!-- Quiz Section -->
+    <section class="panel quiz-container" id="quizSection">
+      <div id="quizSelection">
+        <h2>Interactive English Quiz</h2>
+        <p class="muted">Test your knowledge. Choose your level to begin:</p>
+        <div class="level-grid">
+          <button class="level-btn easy" onclick="startQuiz('easy')">
+            <strong>Easy</strong>
+            <span>Elementary Grammar</span>
+          </button>
+          <button class="level-btn medium" onclick="startQuiz('medium')">
+            <strong>Medium</strong>
+            <span>Intermediate Usage</span>
+          </button>
+          <button class="level-btn advanced" onclick="startQuiz('advanced')">
+            <strong>Advanced</strong>
+            <span>Sophisticated Style</span>
+          </button>
+        </div>
+      </div>
+
+      <div id="quizActive" style="display: none;">
+        <div class="quiz-header">
+          <div style="display: flex; align-items: center; gap: 12px;">
+            <button class="btn secondary" onclick="resetQuiz()" style="padding: 4px 12px; font-size: 0.85rem;">← Back</button>
+            <span id="currentLevelBadge" class="badge">Level</span>
+          </div>
+          <div class="quiz-stats">
+            Question <span id="qNum">1</span>/20 | Score: <span id="qScore">0</span>
+          </div>
+        </div>
+        <div class="progress-bar"><div id="progressFill"></div></div>
+        
+        <div class="question-box">
+          <h3 id="questionText">Question content goes here?</h3>
+          <div id="optionsList" class="options-grid">
+            <!-- Options injected by JS -->
+          </div>
+        </div>
+        <div id="quizFeedback" class="feedback-msg"></div>
+        <div class="quiz-actions">
+          <button id="nextBtn" class="btn" onclick="nextQuestion()" style="display: none;">Next Question</button>
+        </div>
+      </div>
+
+      <div id="quizResult" style="display: none; text-align: center;">
+        <div class="result-icon">🎯</div>
+        <h2>Quiz Completed!</h2>
+        <p id="resultText">You scored 15 out of 20.</p>
+        <div class="inline-actions" style="justify-content: center;">
+          <button class="btn" onclick="resetQuiz()">Try Another Level</button>
+          <button class="btn secondary" onclick="resetQuiz()">Restart This Level</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="two-col">
+      <article class="panel">
+        <h2>Writing Tasks</h2>
+        <ul class="list">
+          <li>Write a problem-solution paragraph (120 words).</li>
+          <li>Describe a graph in 150 words.</li>
+          <li>Write a balanced opinion essay introduction.</li>
+          <li>Improve a weak paragraph by adding transitions.</li>
+        </ul>
+      </article>
+      <article class="panel">
+        <h2>Self-Check Rubric</h2>
+        <ul class="list">
+          <li>Is your main idea clear?</li>
+          <li>Did you support each point with examples?</li>
+          <li>Are sentences varied and correct?</li>
+          <li>Did you use linking words naturally?</li>
+        </ul>
+      </article>
+    </section>
+  </main>
+
+  <footer>
+    <div class="luxury-footer">
+      This website was developed by 
+      <span class="developer-name">Engineer Samy Ayman</span>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>

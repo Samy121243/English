@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login | Writing Master Hub</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="icon" type="image/png" href="images/Eng.png">
+
+</head>
+<body class="login-page">
+  <div class="login-bg" style="background-image: url('england_flag_bg_v2_1776936880560.png');"></div>
+  <div class="login-overlay"></div>
+  
+  <div class="floating-shapes">
+    <div class="shape s1"></div>
+    <div class="shape s2"></div>
+    <div class="shape s3"></div>
+  </div>
+
+  <main class="auth-wrap">
+    <div class="login-header">
+       <a class="logo" href="index.html">Writing<span>Master</span></a>
+    </div>
+    
+    <section class="auth-box glass-effect">
+      <h1>Welcome Back</h1>
+      <p>Login to access your Writing Master Hub dashboard.</p>
+
+      <form id="loginForm">
+        <div class="field">
+          <label for="username">Username</label>
+          <div class="input-group">
+            <input id="username" type="text" required placeholder="Enter username">
+          </div>
+        </div>
+        <div class="field">
+          <label for="password">Password</label>
+          <div class="input-group">
+            <input id="password" type="password" required placeholder="Enter password">
+          </div>
+        </div>
+        <button class="btn btn-login" type="submit">
+          <span>Login to Account</span>
+        </button>
+        <div id="errorMsg" class="error"></div>
+      </form>
+      
+      <div class="auth-footer">
+        <p>Don't have an account? <a href="#">Contact Admin</a></p>
+      </div>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>

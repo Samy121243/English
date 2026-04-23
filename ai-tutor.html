@@ -1,0 +1,476 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI Speaking Tutor | Writing Master Hub</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="icon" type="image/png" href="images/Eng.png">
+  <style>
+    .chat-container {
+      max-width: 900px;
+      margin: 40px auto;
+      height: 75vh;
+      display: flex;
+      flex-direction: column;
+      background: rgba(15, 23, 42, 0.7);
+      backdrop-filter: blur(20px);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 24px;
+      overflow: hidden;
+      box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+      position: relative;
+    }
+
+    .chat-header {
+      padding: 20px 30px;
+      background: rgba(30, 41, 59, 0.5);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+      display: flex;
+      align-items: center;
+      gap: 15px;
+    }
+
+    .ai-avatar {
+      width: 48px;
+      height: 48px;
+      background: linear-gradient(135deg, var(--primary), var(--accent));
+      border-radius: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.5rem;
+      box-shadow: 0 0 20px rgba(34, 197, 94, 0.3);
+    }
+
+    .chat-status {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .chat-status h2 {
+      font-size: 1.1rem;
+      margin: 0;
+    }
+
+    .status-dot {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.85rem;
+      color: var(--primary);
+    }
+
+    .status-dot span {
+      width: 8px;
+      height: 8px;
+      background: var(--primary);
+      border-radius: 50%;
+      animation: pulse 2s infinite;
+    }
+
+    @keyframes pulse {
+      0% { transform: scale(1); opacity: 1; }
+      50% { transform: scale(1.5); opacity: 0.5; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+
+    .chat-messages {
+      flex: 1;
+      overflow-y: auto;
+      padding: 30px;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+      scroll-behavior: smooth;
+    }
+
+    .message {
+      max-width: 80%;
+      padding: 14px 20px;
+      border-radius: 18px;
+      font-size: 1rem;
+      line-height: 1.5;
+      position: relative;
+      animation: messageIn 0.4s ease both;
+    }
+
+    @keyframes messageIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .message.ai {
+      align-self: flex-start;
+      background: rgba(51, 65, 85, 0.5);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-bottom-left-radius: 4px;
+      color: var(--text);
+    }
+
+    .message.user {
+      align-self: flex-end;
+      background: linear-gradient(135deg, var(--primary-dark), var(--primary));
+      color: #022c22;
+      font-weight: 500;
+      border-bottom-right-radius: 4px;
+      box-shadow: 0 4px 15px rgba(34, 197, 94, 0.2);
+    }
+
+    .chat-input-area {
+      padding: 25px 30px;
+      background: rgba(30, 41, 59, 0.5);
+      border-top: 1px solid rgba(255, 255, 255, 0.05);
+      display: flex;
+      gap: 15px;
+      align-items: center;
+    }
+
+    .chat-input-wrapper {
+      flex: 1;
+      position: relative;
+    }
+
+    .chat-input {
+      width: 100%;
+      background: rgba(15, 23, 42, 0.6);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      padding: 14px 20px;
+      border-radius: 14px;
+      color: var(--text);
+      font-size: 1rem;
+      transition: 0.3s;
+    }
+
+    .chat-input:focus {
+      outline: none;
+      border-color: var(--primary);
+      background: rgba(15, 23, 42, 0.8);
+      box-shadow: 0 0 0 4px rgba(34, 197, 94, 0.1);
+    }
+
+    .chat-actions {
+      display: flex;
+      gap: 10px;
+    }
+
+    .icon-btn {
+      width: 48px;
+      height: 48px;
+      border-radius: 14px;
+      border: none;
+      background: var(--surface);
+      color: var(--text);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: 0.3s;
+      font-size: 1.2rem;
+    }
+
+    .icon-btn:hover {
+      background: var(--surface-2);
+      transform: translateY(-2px);
+    }
+
+    .icon-btn.primary {
+      background: var(--primary);
+      color: #022c22;
+    }
+
+    .icon-btn.primary:hover {
+      background: var(--primary-dark);
+      box-shadow: 0 0 20px rgba(34, 197, 94, 0.4);
+    }
+
+    .icon-btn.mic-active {
+      background: var(--danger);
+      color: white;
+      animation: micPulse 1.5s infinite;
+    }
+
+    @keyframes micPulse {
+      0% { box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.7); }
+      70% { box-shadow: 0 0 0 12px rgba(239, 68, 68, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(239, 68, 68, 0); }
+    }
+
+    .typing-indicator {
+      display: none;
+      align-self: flex-start;
+      background: rgba(51, 65, 85, 0.3);
+      padding: 12px 20px;
+      border-radius: 18px;
+      margin-bottom: 10px;
+    }
+
+    .dots {
+      display: flex;
+      gap: 4px;
+    }
+
+    .dot {
+      width: 6px;
+      height: 6px;
+      background: var(--muted);
+      border-radius: 50%;
+      animation: bounce 1.4s infinite ease-in-out;
+    }
+
+    .dot:nth-child(2) { animation-delay: 0.2s; }
+    .dot:nth-child(3) { animation-delay: 0.4s; }
+
+    @keyframes bounce {
+      0%, 80%, 100% { transform: translateY(0); }
+      40% { transform: translateY(-6px); }
+    }
+
+    /* Scrollbar */
+    .chat-messages::-webkit-scrollbar {
+      width: 6px;
+    }
+    .chat-messages::-webkit-scrollbar-thumb {
+      background: rgba(255, 255, 255, 0.1);
+      border-radius: 10px;
+    }
+
+    @media (max-width: 600px) {
+      .chat-container {
+        height: 85vh;
+        margin: 10px;
+        border-radius: 16px;
+      }
+      .message {
+        max-width: 90%;
+      }
+    }
+  </style>
+</head>
+<body data-protected="true">
+  <header class="topbar">
+    <div class="container nav">
+      <a class="logo" href="index.html">Writing<span>Master</span></a>
+      <nav class="links">
+        <a href="index.html">Home</a>
+        <a href="courses.html">Courses</a>
+        <a href="practice.html">Practice</a>
+        <a href="speaking.html">Speaking</a>
+        <a href="ai-tutor.html" class="active">AI Tutor</a>
+        <a href="video-library.html">Videos</a>
+        <a href="language-lab.html">Language Lab</a>
+        <a href="tips.html">Tips</a>
+        <a href="contact.html">Contact</a>
+      </nav>
+      <div style="display: flex; align-items: center; gap: 15px;">
+        <button id="logoutBtn" class="btn secondary">Logout</button>
+        <div class="menu-toggle" id="mobileMenuBtn">
+          <span></span>
+          <span></span>
+          <span></span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="page-header">
+      <h1>AI Speaking Companion</h1>
+      <p>Practice your English conversation skills with our intelligent tutor. Listen and respond!</p>
+    </section>
+
+    <div class="chat-container">
+      <div class="chat-header">
+        <div class="ai-avatar">🤖</div>
+        <div class="chat-status">
+          <h2>Master AI Tutor</h2>
+          <div class="status-dot">
+            <span></span> Online & Listening
+          </div>
+        </div>
+      </div>
+
+      <div class="chat-messages" id="chatMessages">
+        <!-- Messages will appear here -->
+      </div>
+
+      <div class="typing-indicator" id="typingIndicator">
+        <div class="dots">
+          <div class="dot"></div>
+          <div class="dot"></div>
+          <div class="dot"></div>
+        </div>
+      </div>
+
+      <div class="chat-input-area">
+        <div class="chat-input-wrapper">
+          <input type="text" class="chat-input" id="chatInput" placeholder="Type your message here..." autocomplete="off">
+        </div>
+        <div class="chat-actions">
+          <button class="icon-btn" id="voiceBtn" title="Listen to last message">🔊</button>
+          <button class="icon-btn" id="micBtn" title="Speak to AI">🎤</button>
+          <button class="icon-btn primary" id="sendBtn">🚀</button>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    <div class="luxury-footer">
+      This website was developed by 
+      <span class="developer-name">Engineer Samy Ayman</span>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+  <script>
+    // Specific script for the AI Chatbot
+    const chatMessages = document.getElementById('chatMessages');
+    const chatInput = document.getElementById('chatInput');
+    const sendBtn = document.getElementById('sendBtn');
+    const voiceBtn = document.getElementById('voiceBtn');
+    const micBtn = document.getElementById('micBtn');
+    const typingIndicator = document.getElementById('typingIndicator');
+
+    let lastAiResponse = "";
+
+    const botResponses = [
+      "That's very interesting! Can you tell me more about that?",
+      "I see. How does that make you feel when you practice English?",
+      "Great point! Speaking regularly is the key to fluency. What else is on your mind?",
+      "That's a common challenge. Many learners face that. How do you usually handle it?",
+      "Excellent vocabulary choice! I'm impressed with your progress.",
+      "Could you elaborate on that? I'd love to hear more details.",
+      "Indeed! The more you speak, the more natural it becomes. What's your next goal?",
+      "I completely agree with you. English is a beautiful and global language.",
+      "Interesting perspective. Have you considered looking at it from another angle?",
+      "You're doing great! Let's keep the conversation going. What's your favorite English movie?"
+    ];
+
+    function addMessage(text, sender) {
+      const msgDiv = document.createElement('div');
+      msgDiv.className = `message ${sender}`;
+      msgDiv.textContent = text;
+      chatMessages.appendChild(msgDiv);
+      chatMessages.scrollTop = chatMessages.scrollHeight;
+      
+      if (sender === 'ai') {
+        lastAiResponse = text;
+      }
+    }
+
+    function botReply(userText) {
+      typingIndicator.style.display = 'block';
+      chatMessages.scrollTop = chatMessages.scrollHeight;
+
+      // Simulate AI thinking time
+      setTimeout(() => {
+        typingIndicator.style.display = 'none';
+        
+        let response = "";
+        const lowerText = userText.toLowerCase();
+        
+        if (lowerText.includes("hello") || lowerText.includes("hi")) {
+          response = "Hello there! I'm your AI Speaking Tutor. How can I help you improve your English today?";
+        } else if (lowerText.includes("how are you")) {
+          response = "I'm functioning perfectly and excited to practice with you! How about you?";
+        } else if (lowerText.includes("thank")) {
+          response = "You're very welcome! I'm here to support your learning journey.";
+        } else if (lowerText.includes("weather")) {
+          response = "The weather is always perfect in the digital world! How is it where you are?";
+        } else {
+          response = botResponses[Math.floor(Math.random() * botResponses.length)];
+        }
+        
+        addMessage(response, 'ai');
+        speakText(response);
+      }, 1500);
+    }
+
+    function handleSend() {
+      const text = chatInput.value.trim();
+      if (!text) return;
+
+      addMessage(text, 'user');
+      chatInput.value = '';
+      botReply(text);
+    }
+
+    function speakText(text) {
+      if (!text) return;
+      const utterance = new SpeechSynthesisUtterance(text);
+      utterance.lang = 'en-US';
+      utterance.rate = 0.9;
+      utterance.pitch = 1;
+      window.speechSynthesis.speak(utterance);
+    }
+
+    sendBtn.addEventListener('click', handleSend);
+    chatInput.addEventListener('keypress', (e) => {
+      if (e.key === 'Enter') handleSend();
+    });
+
+    voiceBtn.addEventListener('click', () => {
+      if (lastAiResponse) {
+        speakText(lastAiResponse);
+      }
+    });
+
+    // --- Speech Recognition Logic ---
+    const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+    let recognition;
+    let isListening = false;
+
+    if (SpeechRecognition) {
+      recognition = new SpeechRecognition();
+      recognition.continuous = false;
+      recognition.lang = 'en-US';
+      recognition.interimResults = false;
+      recognition.maxAlternatives = 1;
+
+      recognition.onstart = () => {
+        isListening = true;
+        micBtn.classList.add('mic-active');
+        chatInput.placeholder = "Listening...";
+      };
+
+      recognition.onend = () => {
+        isListening = false;
+        micBtn.classList.remove('mic-active');
+        chatInput.placeholder = "Type your message here...";
+      };
+
+      recognition.onresult = (event) => {
+        const transcript = event.results[0][0].transcript;
+        chatInput.value = transcript;
+        handleSend();
+      };
+
+      recognition.onerror = (event) => {
+        console.error("Speech recognition error:", event.error);
+        isListening = false;
+        micBtn.classList.remove('mic-active');
+      };
+    } else {
+      micBtn.style.display = 'none';
+      console.warn("Speech Recognition not supported in this browser.");
+    }
+
+    micBtn.addEventListener('click', () => {
+      if (isListening) {
+        recognition.stop();
+      } else {
+        recognition.start();
+      }
+    });
+
+    // Initial greeting
+    window.onload = () => {
+      setTimeout(() => {
+        addMessage("Hi! I'm your Speaking Companion. Let's practice some English! How are you feeling today?", 'ai');
+        speakText("Hi! I'm your Speaking Companion. Let's practice some English! How are you feeling today?");
+      }, 1000);
+    };
+  </script>
+</body>
+</html>

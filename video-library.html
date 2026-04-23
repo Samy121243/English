@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Video Library | Writing Master Hub</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="icon" type="image/png" href="images/Eng.png">
+  <style>
+    .video-main {
+      display: grid;
+      grid-template-columns: 1fr 320px;
+      gap: 30px;
+      margin-top: 30px;
+    }
+
+    .video-player-container {
+      background: rgba(15, 23, 42, 0.6);
+      backdrop-filter: blur(20px);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 24px;
+      padding: 20px;
+      box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+    }
+
+    video {
+      width: 100%;
+      border-radius: 16px;
+      display: block;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+    }
+
+    .video-info {
+      margin-top: 25px;
+    }
+
+    .video-info h2 {
+      font-size: 1.8rem;
+      margin-bottom: 10px;
+      background: linear-gradient(to right, #fff, var(--muted));
+      background-clip: text;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .video-info p {
+      color: var(--muted);
+      line-height: 1.6;
+    }
+
+    .playlist-card {
+      background: rgba(30, 41, 59, 0.5);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 255, 255, 0.05);
+      border-radius: 20px;
+      padding: 20px;
+      height: 520px;
+      overflow-y: auto;
+    }
+
+    .playlist-card::-webkit-scrollbar {
+      width: 6px;
+    }
+    .playlist-card::-webkit-scrollbar-thumb {
+      background: rgba(255, 255, 255, 0.1);
+      border-radius: 10px;
+    }
+
+    .playlist-card h3 {
+      margin-bottom: 15px;
+      font-size: 1.1rem;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .video-item {
+      display: flex;
+      gap: 12px;
+      padding: 12px;
+      border-radius: 12px;
+      cursor: pointer;
+      transition: 0.3s;
+      border: 1px solid transparent;
+      margin-bottom: 10px;
+    }
+
+    .video-item:hover {
+      background: rgba(255, 255, 255, 0.05);
+      border-color: rgba(255, 255, 255, 0.1);
+    }
+
+    .video-item.active {
+      background: rgba(34, 197, 94, 0.1);
+      border-color: rgba(34, 197, 94, 0.3);
+    }
+
+    .video-thumb {
+      width: 80px;
+      height: 50px;
+      background: var(--surface-2);
+      border-radius: 6px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.2rem;
+      position: relative;
+    }
+
+    .video-thumb::after {
+      content: "▶";
+      font-size: 0.8rem;
+      color: var(--primary);
+    }
+
+    .video-meta {
+      flex: 1;
+    }
+
+    .video-meta h4 {
+      font-size: 0.9rem;
+      margin-bottom: 4px;
+    }
+
+    .video-meta span {
+      font-size: 0.75rem;
+      color: var(--muted);
+    }
+
+    .learning-notes {
+      margin-top: 40px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 20px;
+    }
+
+    .note-box {
+      background: rgba(15, 23, 42, 0.4);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 16px;
+      padding: 20px;
+    }
+
+    .note-box h3 {
+      color: var(--accent);
+      margin-bottom: 12px;
+      font-size: 1.1rem;
+    }
+
+    .tag-cloud {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .tag {
+      padding: 4px 10px;
+      background: rgba(56, 189, 248, 0.1);
+      border: 1px solid rgba(56, 189, 248, 0.2);
+      border-radius: 6px;
+      font-size: 0.85rem;
+      color: #bae6fd;
+    }
+
+    @media (max-width: 950px) {
+      .video-main {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body data-protected="true">
+  <header class="topbar">
+    <div class="container nav">
+      <a class="logo" href="index.html">Writing<span>Master</span></a>
+      <nav class="links">
+        <a href="index.html">Home</a>
+        <a href="courses.html">Courses</a>
+        <a href="practice.html">Practice</a>
+        <a href="speaking.html">Speaking</a>
+        <a href="ai-tutor.html">AI Tutor</a>
+        <a href="video-library.html" class="active">Videos</a>
+        <a href="language-lab.html">Language Lab</a>
+        <a href="tips.html">Tips</a>
+        <a href="contact.html">Contact</a>
+      </nav>
+      <div style="display: flex; align-items: center; gap: 15px;">
+        <button id="logoutBtn" class="btn secondary">Logout</button>
+        <div class="menu-toggle" id="mobileMenuBtn">
+          <span></span>
+          <span></span>
+          <span></span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="page-header">
+      <h1>Video Learning Hub</h1>
+      <p>Watch, listen, and improve your English speaking skills through visual immersion.</p>
+    </section>
+
+    <div class="video-main">
+      <div class="video-player-container">
+        <video id="mainVideo" controls poster="images/Eng.png">
+          <source src="videos/Video1.mp4" type="video/mp4">
+          Your browser does not support the video tag.
+        </video>
+        <div class="video-info">
+          <h2 id="videoTitle">Essential Speaking Skills - Part 1</h2>
+          <p id="videoDesc">Learn the foundations of natural English conversation. This lesson focuses on intonation, rhythm, and common expressions used in daily life.</p>
+        </div>
+      </div>
+
+      <div class="playlist-card" id="playlistContainer">
+        <h3>🎬 Lessons Playlist</h3>
+        <!-- Playlist items will be injected by JavaScript -->
+      </div>
+    </div>
+
+    <div class="learning-notes">
+      <div class="note-box">
+        <h3>🔑 Key Vocabulary</h3>
+        <div class="tag-cloud">
+          <span class="tag">Fluency</span>
+          <span class="tag">Intonation</span>
+          <span class="tag">Expressions</span>
+          <span class="tag">Collocations</span>
+          <span class="tag">Phrasal Verbs</span>
+        </div>
+      </div>
+      <div class="note-box">
+        <h3>💡 Speaking Tip</h3>
+        <p class="muted">Try to shadow the speaker in the video. Pause every few seconds and repeat exactly what they said with the same emotion and speed.</p>
+      </div>
+      <div class="note-box">
+        <h3>📝 Self-Practice</h3>
+        <p class="muted">Summarize the main points of this video in 3 sentences and record yourself saying them aloud.</p>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    <div class="luxury-footer">
+      This website was developed by 
+      <span class="developer-name">Engineer Samy Ayman</span>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+  <script>
+    const videoData = [
+      { id: 1, title: "First video ", file: "videos/Video1.mp4", desc: "Learn the foundations of natural English conversation. This lesson focuses on intonation, rhythm, and common expressions used in daily life.", duration: "12:45" },
+      { id: 2, title: "second video", file: "videos/Video2.mp4", desc: "Master the art of formal debate and academic discussion. Learn how to structure your arguments and use cohesive devices effectively.", duration: "15:20" },
+      { id: 3, title: "third video", file: "videos/Video3.mp4", desc: "Focus on the sounds of English. This video covers vowels, consonants, and word stress to help you sound more like a native speaker.", duration: "10:30" }
+    ];
+
+    const playlistContainer = document.getElementById('playlistContainer');
+    const mainVideo = document.getElementById('mainVideo');
+    const videoTitle = document.getElementById('videoTitle');
+    const videoDesc = document.getElementById('videoDesc');
+
+    function loadPlaylist() {
+      // Clear existing items but keep the header
+      const header = playlistContainer.querySelector('h3');
+      playlistContainer.innerHTML = '';
+      playlistContainer.appendChild(header);
+
+      videoData.forEach((video, index) => {
+        const item = document.createElement('div');
+        item.className = `video-item ${index === 0 ? 'active' : ''}`;
+        item.innerHTML = `
+          <div class="video-thumb"></div>
+          <div class="video-meta">
+            <h4>${video.title}</h4>
+            <span>${video.duration} • Speaking</span>
+          </div>
+        `;
+        item.onclick = () => selectVideo(video, item);
+        playlistContainer.appendChild(item);
+      });
+    }
+
+    function selectVideo(video, element) {
+      // Update UI active state
+      document.querySelectorAll('.video-item').forEach(i => i.classList.remove('active'));
+      element.classList.add('active');
+
+      // Update Player
+      mainVideo.src = video.file;
+      videoTitle.textContent = video.title;
+      videoDesc.textContent = video.desc;
+      mainVideo.play();
+      
+      // Scroll to top of video
+      window.scrollTo({ top: 150, behavior: 'smooth' });
+    }
+
+    window.addEventListener('DOMContentLoaded', loadPlaylist);
+  </script>
+</body>
+</html>

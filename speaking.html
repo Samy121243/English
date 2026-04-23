@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Speaking Studio | Writing Master Hub</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="icon" type="image/png" href="images/Eng.png">
+
+</head>
+<body data-protected="true">
+  <header class="topbar">
+    <div class="container nav">
+      <a class="logo" href="index.html">Writing<span>Master</span></a>
+      <nav class="links">
+        <a href="index.html">Home</a>
+        <a href="courses.html">Courses</a>
+        <a href="practice.html">Practice</a>
+        <a href="speaking.html" class="active">Speaking</a>
+        <a href="ai-tutor.html">AI Tutor</a>
+        <a href="video-library.html">Videos</a>
+        <a href="language-lab.html">Language Lab</a>
+        <a href="tips.html">Tips</a>
+        <a href="resources.html">Resources</a>
+        <a href="contact.html">Contact</a>
+      </nav>
+      <div style="display: flex; align-items: center; gap: 15px;">
+        <button id="logoutBtn" class="btn secondary">Logout</button>
+        <div class="menu-toggle" id="mobileMenuBtn">
+          <span></span>
+          <span></span>
+          <span></span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="page-header">
+      <h1>Speaking Studio</h1>
+      <p>Build fluency, pronunciation, and confidence with live resources and drills.</p>
+    </section>
+
+    <section class="two-col">
+      <article class="panel">
+        <h2>Podcast Feed</h2>
+
+        <ul id="podcastList" class="list">
+          <li>Loading speaking podcasts...</li>
+        </ul>
+        <div class="inline-actions">
+          <button id="reloadSpeakingBtn" class="btn secondary" type="button">Refresh Feed</button>
+        </div>
+      </article>
+      <article class="panel">
+        <h2>Roleplay Partner Generator</h2>
+
+        <p id="roleplayPartner" class="api-value">Loading roleplay partner...</p>
+      </article>
+    </section>
+
+    <section class="panel">
+      <h2>Read Aloud Trainer</h2>
+      <p class="muted">Practice your pronunciation by listening and repeating.</p>
+      <div class="field">
+        <label for="speakInput">Paste text and listen</label>
+        <textarea id="speakInput" rows="6" placeholder="Type a short paragraph and click Speak Text..."></textarea>
+      </div>
+      <div class="inline-actions">
+        <button id="speakTextBtn" class="btn" type="button">Speak Text</button>
+      </div>
+    </section>
+
+    <section class="panel">
+      <h2>Audio Stories For Speaking</h2>
+      <p class="muted">Choose a short story, listen carefully, then repeat with the same rhythm.</p>
+
+      <div class="two-col">
+        <article>
+          <ul id="storyList" class="list">
+            <li>Loading speaking stories...</li>
+          </ul>
+        </article>
+        <article>
+          <p class="muted">Story Script</p>
+          <textarea id="storyScript" class="story-script" rows="14" readonly>Pick a story from the left to view the script.</textarea>
+          <p class="muted">Pronunciation Focus</p>
+          <p id="storyFocus" class="api-value">-</p>
+          <div class="inline-actions">
+            <button id="playStoryBtn" class="btn" type="button">Play Story Audio</button>
+            <button id="stopStoryBtn" class="btn secondary" type="button">Stop</button>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="grid">
+      <article class="card">
+        <h3>Fluency Drill</h3>
+        <p>Speak for 60 seconds about your daily routine without stopping.</p>
+      </article>
+      <article class="card">
+        <h3>Accuracy Drill</h3>
+        <p>Use five linking words in one response: however, although, therefore, while, moreover.</p>
+      </article>
+      <article class="card">
+        <h3>Pronunciation Drill</h3>
+        <p>Record and repeat difficult words 3 times slowly and 3 times naturally.</p>
+      </article>
+      <article class="card">
+        <h3>Exam Simulation</h3>
+        <p>Answer one part-2 style speaking topic in 2 minutes.</p>
+      </article>
+    </section>
+  </main>
+
+  <footer>
+    <div class="luxury-footer">
+      This website was developed by 
+      <span class="developer-name">Engineer Samy Ayman</span>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>

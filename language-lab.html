@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Language Lab | Writing Master Hub</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="icon" type="image/png" href="images/Eng.png">
+
+</head>
+<body data-protected="true">
+  <header class="topbar">
+    <div class="container nav">
+      <a class="logo" href="index.html">Writing<span>Master</span></a>
+      <nav class="links">
+        <a href="index.html">Home</a>
+        <a href="courses.html">Courses</a>
+        <a href="practice.html">Practice</a>
+        <a href="speaking.html">Speaking</a>
+        <a href="ai-tutor.html">AI Tutor</a>
+        <a href="video-library.html">Videos</a>
+        <a href="language-lab.html" class="active">Language Lab</a>
+        <a href="tips.html">Tips</a>
+        <a href="resources.html">Resources</a>
+        <a href="contact.html">Contact</a>
+      </nav>
+      <div style="display: flex; align-items: center; gap: 15px;">
+        <button id="logoutBtn" class="btn secondary">Logout</button>
+        <div class="menu-toggle" id="mobileMenuBtn">
+          <span></span>
+          <span></span>
+          <span></span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="page-header">
+      <h1>Language Lab</h1>
+      <p>A detailed toolkit for writing and vocabulary development.</p>
+    </section>
+
+    <section class="two-col">
+      <article class="panel">
+        <h2>Word of the Day</h2>
+
+        <p id="wordOfDay" class="api-value">Loading word...</p>
+      </article>
+      <article class="panel">
+        <h2>Vocabulary Lookup</h2>
+
+        <div class="field">
+          <label for="wordInput">Type an English word</label>
+          <input id="wordInput" type="text" placeholder="example: improve">
+        </div>
+        <div class="inline-actions">
+          <button id="searchWordBtn" class="btn" type="button">Search Word</button>
+        </div>
+        <p class="muted">Definition</p>
+        <p id="wordMeaning" class="api-value">Waiting for search...</p>
+        <p class="muted">Synonyms</p>
+        <p id="synonyms" class="api-value">Waiting for search...</p>
+      </article>
+    </section>
+
+    <section class="panel">
+      <h2>Grammar Checker</h2>
+
+      <div class="field">
+        <label for="grammarInput">Paste your paragraph</label>
+        <textarea id="grammarInput" rows="7" placeholder="Write your paragraph here..."></textarea>
+      </div>
+      <div class="inline-actions">
+        <button id="checkGrammarBtn" class="btn" type="button">Check Grammar</button>
+      </div>
+      <p id="grammarOutput" class="api-value">No checks yet.</p>
+    </section>
+
+    <section class="panel">
+      <h2>Live Prompt Feed</h2>
+
+      <p id="promptBox" class="api-value">Loading prompt...</p>
+      <div class="inline-actions">
+        <button id="newPromptBtn" class="btn secondary" type="button">Another Prompt</button>
+      </div>
+    </section>
+
+    <section class="panel">
+      <h2>Vocabulary Screens</h2>
+      <p class="muted">Use the buttons to open each screen.</p>
+      <div class="inline-actions">
+        <button id="openWordsScreenBtn" class="btn" type="button">Top 100 Words</button>
+        <button id="openJobsScreenBtn" class="btn secondary" type="button">Top 50 Jobs</button>
+      </div>
+
+      <div id="wordsScreen" class="vocab-screen active">
+        <h3>Top 100 English Words (Arabic Meaning)</h3>
+        <p class="muted">Move the mouse over any English word to hear pronunciation.</p>
+        <div class="field">
+          <label for="commonWordSearch">Search word</label>
+          <input id="commonWordSearch" type="text" placeholder="example: time">
+        </div>
+        <div id="commonWordsList" class="word-grid"></div>
+      </div>
+
+      <div id="jobsScreen" class="vocab-screen">
+        <h3>Top 50 Jobs (English - Arabic)</h3>
+        <p class="muted">Move the mouse over the English job title to hear pronunciation.</p>
+        <div class="field">
+          <label for="jobSearch">Search job</label>
+          <input id="jobSearch" type="text" placeholder="example: engineer">
+        </div>
+        <div id="jobsList" class="word-grid"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="luxury-footer">
+      This website was developed by 
+      <span class="developer-name">Engineer Samy Ayman</span>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
